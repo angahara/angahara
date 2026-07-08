@@ -16,7 +16,7 @@ export default function Footer() {
           <div className="space-y-5">
             <div className="flex items-center gap-3">
               <div className="logo-circle" style={{ width: 52, height: 52 }}>
-                <img src="/images/redesign_this_logo_into_a_perfectly_circular_composition._the_central.png" alt="Angahara" className="w-full h-full object-cover" />
+                <img src={`${import.meta.env.BASE_URL}images/logo.png`} alt="Angahara" className="w-full h-full object-cover" />
               </div>
               <span className="navbar-brand text-xl">ANGAHARA</span>
             </div>
