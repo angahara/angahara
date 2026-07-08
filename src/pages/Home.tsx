@@ -186,7 +186,7 @@ export default function Home() {
         <div className="relative z-10 text-center px-4 max-w-4xl mx-auto">
           <div className={`flex justify-center mb-8 transition-all duration-1000 ${visible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}>
             <div className="logo-circle w-24 h-24 animate-float" style={{ boxShadow: '0 0 50px rgba(212,175,55,0.25)' }}>
-              <img src="/images/redesign_this_logo_into_a_perfectly_circular_composition._the_central.png" alt="Angahara" className="w-full h-full object-cover" />
+              <img src={`${import.meta.env.BASE_URL}images/logo.png`} alt="Angahara" className="w-full h-full object-cover" />
             </div>
           </div>
 

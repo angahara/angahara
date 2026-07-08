@@ -40,7 +40,7 @@ export default function Navbar() {
             <button onClick={() => handleNav('home')} className="flex items-center gap-3 flex-shrink-0 group">
               <div className="logo-circle w-11 h-11 flex-shrink-0 group-hover:scale-105 transition-transform duration-300">
                 <img
-                  src="/images/redesign_this_logo_into_a_perfectly_circular_composition._the_central.png"
+                  src={`${import.meta.env.BASE_URL}images/logo.png`}
                   alt="Angahara Logo"
                   className="w-full h-full object-cover"
                 />

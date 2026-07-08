@@ -27,7 +27,7 @@ export default function AboutUs() {
             <div className="md:w-1/2 flex-shrink-0">
               <div className="relative">
                 <div className="rounded-2xl overflow-hidden shadow-2xl" style={{ border: '2px solid rgba(212,175,55,0.2)' }}>
-                  <img src="/images/gallery/Photo_from_Sujiiii.._(1).jpg" alt="Bharatanatyam dancer" className="w-full object-cover" />
+                  <img src={`${import.meta.env.BASE_URL}images/gallery/Photo_from_Sujiiii.._(1).jpg`} alt="Bharatanatyam dancer" className="w-full object-cover" />
                 </div>
                 <div className="absolute -bottom-4 -right-4 w-32 h-32 rounded-2xl -z-10" style={{ border: '2px solid rgba(212,175,55,0.25)' }} />
               </div>

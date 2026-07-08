@@ -3,13 +3,13 @@ import { useState } from 'react';
 const galleryImages = [
   {
     id: 1,
-    url: '/images/gallery/Photo_from_Sujiiii.._(1).jpg',
+    url: `${import.meta.env.BASE_URL}images/gallery/Photo_from_Sujiiii.._(1).jpg`,
     title: 'Nritta Grace',
     description: 'Capturing the physical elegance, pure dance movements, and intricate postures of Bharatanatyam.',
   },
   {
     id: 2,
-    url: '/images/gallery/Photo_from_Sujiiii.._(2).jpg',
+    url: `${import.meta.env.BASE_URL}images/gallery/Photo_from_Sujiiii.._(2).jpg`,
     title: 'Abhinaya Expression',
     description: 'Conveying deep emotions, stories, and expressions (bhava) through mudras and facial gestures.',
   },
