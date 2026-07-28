@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { MapPin, Send, Loader2 } from 'lucide-react';
+import { supabase } from '../lib/supabase';
 
 export default function Contact() {
   const [form, setForm] = useState({ name: '', email: '', subject: '', message: '' });
@@ -10,13 +11,24 @@ export default function Contact() {
     setForm(prev => ({ ...prev, [e.target.name]: e.target.value }));
   };
 
+  const [error, setError] = useState('');
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setSubmitting(true);
-    await new Promise(r => setTimeout(r, 1500));
-    setSent(true);
-    setSubmitting(false);
-    setForm({ name: '', email: '', subject: '', message: '' });
+    setError('');
+    try {
+      const { error: dbError } = await supabase
+        .from('contact_messages')
+        .insert([{ name: form.name, email: form.email, subject: form.subject, message: form.message }]);
+      if (dbError) throw dbError;
+      setSent(true);
+      setForm({ name: '', email: '', subject: '', message: '' });
+    } catch (err: unknown) {
+      setError(err instanceof Error ? err.message : 'Failed to send message. Please try again.');
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   const inputStyle = {
@@ -130,6 +142,11 @@ export default function Contact() {
                       style={inputStyle} />
                   </div>
 
+                  {error && (
+                    <p className="text-red-600 font-cormorant text-base px-3 py-2 rounded-lg" style={{ background: 'rgba(220,38,38,0.08)', border: '1px solid rgba(220,38,38,0.2)' }}>
+                      {error}
+                    </p>
+                  )}
                   <button type="submit" disabled={submitting}
                     className="w-full py-4 rounded-xl btn-warm font-cinzel text-[11px] tracking-[0.25em] flex items-center justify-center gap-3 disabled:opacity-70">
                     {submitting ? (<><Loader2 size={16} className="animate-spin" /> Sending...</>) : (<><Send size={16} /> SEND MESSAGE</>)}

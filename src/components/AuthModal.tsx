@@ -60,7 +60,7 @@ export default function AuthModal() {
 
           <div className="flex flex-col items-center mb-8">
             <div className="logo-circle w-16 h-16 mb-4">
-              <img src="/images/redesign_this_logo_into_a_perfectly_circular_composition._the_central.png" alt="Angahara" className="w-full h-full object-cover" />
+              <img src={`${import.meta.env.BASE_URL}images/logo.png`} alt="Angahara" className="w-full h-full object-cover" />
             </div>
             <span className="navbar-brand text-xl">ANGAHARA</span>
             <p className="text-white/35 text-sm font-cormorant mt-1 tracking-wide">Tradition in Every Step</p>
